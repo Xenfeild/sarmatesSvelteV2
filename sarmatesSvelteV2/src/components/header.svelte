@@ -19,6 +19,7 @@
     const route = getLocalizedRoute();
     const flags: Record<Language, string> = { fr: frenchFlag, en: englishFlag, es: spanishFlag };
     $: selectedFlag = flags[$route.lang];
+    $: isHome = $route.pathname.replace(/\/$/, '') === `/${$route.lang}`;
 
     function setLangCookie(lang: Language) {
       document.cookie = `lang=${lang}; path=/; max-age=31536000; SameSite=Lax`;
@@ -32,11 +33,22 @@
   
   <style lang="scss">
     @import "../style/header.scss";
+
+    .logo-heading {
+      margin: 0;
+      padding: 0;
+      font-size: inherit;
+      line-height: inherit;
+    }
   </style>
   
   <header>
     <a href="/{$route.lang}">
-      <img src="{sarmatesLogo}" alt="logo">
+      {#if isHome}
+        <h1 class="logo-heading"><img src={sarmatesLogo} alt="Sarmates"></h1>
+      {:else}
+        <img src={sarmatesLogo} alt="Sarmates">
+      {/if}
     </a>
     <!-- button nav -->
     <button class="burger-menu" on:click={toggleNav}>
