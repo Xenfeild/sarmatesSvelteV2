@@ -1,25 +1,16 @@
 <script lang="ts">
-	import Footer from "../../components/Footer.svelte";
-    import Header from "../../components/header.svelte";
+	import Footer from "../../../components/Footer.svelte";
+    import Header from "../../../components/header.svelte";
     import { onMount } from "svelte";
-    import { translations, loadTranslations } from "../../stores/translationStore";
+    import { getTranslations } from "../../../stores/translationStore";
     import { api } from '$lib/services/api';
     import { getUploadUrl } from '$lib/config';
     import type { LiveItem } from '$lib/types';
 
+    const translations = getTranslations();
     let liveItems: LiveItem[] = [];
 
     onMount(async () => {
-        const savedLang = document.cookie.split('; ').find(r => r.startsWith('lang='))?.split('=')[1];
-        if (savedLang) {
-            loadTranslations(savedLang);
-        } else {
-            const browserLang = (navigator.language || 'en').split('-')[0];
-            const supportedLangs = ['fr', 'es', 'en'];
-            const lang = supportedLangs.includes(browserLang) ? browserLang : 'en';
-            loadTranslations(lang);
-        }
-
         try {
             liveItems = await api.getLive();
         } catch (error) {
@@ -64,11 +55,11 @@
 </main>
 
 <style lang="scss">
-    @import "../../style/style.scss";
+    @import "../../../style/style.scss";
     section {
         padding-top: 5rem;
         background-color: black;
-        background-image: url(../../lib/img/back_sarmates.webp);
+        background-image: url(../../../lib/img/back_sarmates.webp);
         color: $secondary-color;
         background-attachment: fixed;
     }

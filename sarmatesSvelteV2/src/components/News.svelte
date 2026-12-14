@@ -1,12 +1,13 @@
 <script lang="ts">
     import { onMount } from "svelte";
-    import { translations, loadTranslations } from '../stores/translationStore';
+    import { getTranslations } from '../stores/translationStore';
     import Card from "./Cards.svelte";
     import Modal from "./Modal.svelte";
     import { getUploadUrl } from '$lib/config';
     import { api } from '$lib/services/api';
     import type { NewsItem } from '$lib/types';
 
+    const translations = getTranslations();
     let news: NewsItem[] = [];
     let selectedNews: NewsItem | null = null;
 
@@ -27,9 +28,6 @@
     }
 
     onMount(() => {
-        const userLang = navigator.language || navigator.language;
-        const lang = userLang.split('-')[0]; // 'fr', 'en', 'es'
-        loadTranslations(lang);
         fetchNews();
     });
 </script>

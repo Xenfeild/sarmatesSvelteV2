@@ -147,12 +147,12 @@ button  {
 // *** SECTIONS
 
 #news{
-    background-image: url(../lib/img/petroglyphes.svg);
+    background-image: url('/src/lib/img/petroglyphes.svg');
     background-attachment: fixed;
 }
 
 #live{
-    background-image: url(../lib/img/BRASSERIE_DE_LAPOCALYPSE-3.webp);
+    background-image: url('/src/lib/img/BRASSERIE_DE_LAPOCALYPSE-3.webp');
     .link {
         display: flex;
         justify-content: center;
@@ -162,22 +162,22 @@ button  {
 
 
 #press{
-    background-image: url(../lib/img/petroglyphes.svg);
+    background-image: url('/src/lib/img/petroglyphes.svg');
     background-attachment: fixed;
 }
 
 #biography{
-    background-image: url(../lib/img/BRASSERIE_DE_LAPOCALYPSE_LOGO-2.webp);
+    background-image: url('/src/lib/img/BRASSERIE_DE_LAPOCALYPSE_LOGO-2.webp');
     // background-attachment: fixed;
 }
 
 #discography{
-    background-image: url(../lib/img/petroglyphes.svg);
+    background-image: url('/src/lib/img/petroglyphes.svg');
     background-attachment: fixed;
 }
 
 #galleries{
-    background-image: url(../lib/img/BRASSERIE_DE_LAPOCALYPSE-4.webp);
+    background-image: url('/src/lib/img/BRASSERIE_DE_LAPOCALYPSE-4.webp');
     // background-attachment: fixed;
 }
 

@@ -1,7 +1,7 @@
 <script lang="ts">
     import { onMount } from "svelte";
     import { writable } from "svelte/store";
-    import { translations, loadTranslations } from "../stores/translationStore";
+    import { getTranslations } from "../stores/translationStore";
 
     // Imports images résolus par Vite (valides en dev et en prod)
     import pochetteDesktop from '$lib/img/backgroundSarmates.webp';
@@ -14,6 +14,7 @@
     import bandcampLogo from '$lib/img/bandcamp.webp';
     import youtubeLogo from '$lib/img/icons8-youtube-500.webp';
 
+    const translations = getTranslations();
     const currentIndex = writable(0);
 
     const items = [
@@ -31,7 +32,6 @@
                 { src: youtubeLogo, alt: 'youtube logo', url: 'https://www.youtube.com/channel/UCD7GKasfYOhxACI6XQZgUvw' }
             ]
         },
-<<<<<<< HEAD
 	{
 		type: 'image',
 		src: TEL2026Img,
@@ -39,15 +39,6 @@
 		text: 'caption4',
 		cta: { url: '#live', text: 'goToLive'}
 	},
-=======
-                {
-                type: 'image',
-                src: TEL2026Img,
-                alt: 'trolls et légende 2027',
-                text: 'caption4',
-                cta: { url: '#live', text: 'goToLive'}
-        },
->>>>>>> 830cfa95b08b5ca6e17af846dec57ce76d107825
         { 
             type: 'video', 
             src: '/introSarmates.mp4', 
@@ -67,8 +58,6 @@
     let interval: ReturnType<typeof setInterval>;
 
     onMount(() => {
-        const savedLang = document.cookie.split('; ').find(r => r.startsWith('lang='))?.split('=')[1] || 'fr';
-        loadTranslations(savedLang);
         startCarousel();
     });
 

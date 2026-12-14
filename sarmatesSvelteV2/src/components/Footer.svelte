@@ -1,9 +1,10 @@
 <script>
-  import { onMount } from "svelte";
-  import { translations, loadTranslations } from '../stores/translationStore';
+  import { getLocalizedRoute, getTranslations } from '../stores/translationStore';
   import ContactForm from "./ContactForm.svelte";
   import NewsletterForm from "./NewsletterForm.svelte";
 
+  const translations = getTranslations();
+  const route = getLocalizedRoute();
   let showModal = false;
   let showNewsletterModal = false; // Ajout de la variable
   let contactCloseTimeout;
@@ -37,11 +38,6 @@
       contactCloseTimeout = setTimeout(closeModal, 2500);
   }
 
-  onMount(() => {
-      const userLang = navigator.language || navigator.language;
-      const lang = userLang.split('-')[0]; // 'fr', 'en', 'es'
-      loadTranslations(lang);
-  });
 </script>
 
 <footer>
@@ -67,7 +63,7 @@
   <nav class="mentionsLink">
       <ul>
           <li></li>
-          <li><a href="/legalMentions" class="footer-link">{$translations.legalMentions}</a></li>
+          <li><a href="/{$route.lang}/legalMentions" class="footer-link">{$translations.legalMentions}</a></li>
       </ul>
   </nav>
 </footer>

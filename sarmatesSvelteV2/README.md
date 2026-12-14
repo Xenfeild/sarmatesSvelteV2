@@ -16,6 +16,11 @@ npm create svelte@latest my-app
 
 ## Developing
 
+Public pages use the `/fr`, `/en` and `/es` language prefixes. URLs without a
+prefix redirect according to the saved language, then the browser's preferred
+language, with English as the fallback. The administration stays under `/admin`.
+The translations used by public pages are in `static/locales`.
+
 Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
 
 ```bash
@@ -34,5 +39,8 @@ npm run build
 ```
 
 You can preview the production build with `npm run preview`.
+
+The Node server build uses the installed Svelte package at runtime; keep the
+frontend dependencies installed when deploying the build.
 
 > To deploy your app, you may need to install an [adapter](https://kit.svelte.dev/docs/adapters) for your target environment.

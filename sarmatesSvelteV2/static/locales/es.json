@@ -53,11 +53,7 @@
     "legalP7": "Por email",
     "legalP8": "Por correo",
     "personalData": "Datos Personales",
-<<<<<<< HEAD
     "legalP9": "El tratamiento de sus datos personales está regulado por nuestra Política de Privacidad, disponible en la sección 'Política de Protección de Datos Personales', de conformidad con el Reglamento General de Protección de Datos 2016/679 del 27 de abril de 2016 ('RGPD').",
-    "legalP10": "Aviso legal generado por "
-}
-=======
     "legalP9_before": "El tratamiento de sus datos personales está regulado por nuestra Política de Privacidad, disponible en la sección '",
     "legalP9_link": "Política de Protección de Datos Personales",
     "legalP9_after": "', de conformidad con el Reglamento General de Protección de Datos 2016/679 del 27 de abril de 2016 ('RGPD').",
@@ -122,4 +118,3 @@
     "privacyPolicy_section7_p4": "Asociación Sayan Altaï\nAtención: Antonio Torres, administrador web\nadmin@sarmates-music.com",
     "privacyPolicy_section7_p5": "Los datos de contacto completos de la asociación se encuentran en el aviso legal."
 }
->>>>>>> 830cfa95b08b5ca6e17af846dec57ce76d107825

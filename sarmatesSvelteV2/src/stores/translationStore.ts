@@ -1,24 +1,36 @@
-// src/stores/translationsStore.ts
-import { writable } from 'svelte/store';
+import { getContext, setContext } from 'svelte';
+import { writable, type Writable } from 'svelte/store';
+import type { Language } from '$lib/i18n';
 
-interface Translations {
+export interface Translations {
     [key: string]: string;
 }
 
-const translations = writable<Translations>({});
+const key = Symbol('translations');
+const routeKey = Symbol('localized route');
 
-async function loadTranslations(lang: string) {
-    try {
-        const response = await fetch(`/locales/${lang}.json`);
-        if (!response.ok) {
-            throw new Error(`Failed to load translations for ${lang}`);
-        }
-        const data: Translations = await response.json();
-        translations.set(data);
-        document.documentElement.lang = lang;
-    } catch (error) {
-        console.error("Error loading translations:", error);
-    }
+export interface LocalizedRoute {
+    lang: Language;
+    pathname: string;
+    search: string;
 }
 
-export { translations, loadTranslations };
+export function setTranslations(initial: Translations): Writable<Translations> {
+    const translations = writable(initial);
+    setContext(key, translations);
+    return translations;
+}
+
+export function getTranslations(): Writable<Translations> {
+    return getContext<Writable<Translations>>(key);
+}
+
+export function setLocalizedRoute(initial: LocalizedRoute): Writable<LocalizedRoute> {
+    const route = writable(initial);
+    setContext(routeKey, route);
+    return route;
+}
+
+export function getLocalizedRoute(): Writable<LocalizedRoute> {
+    return getContext<Writable<LocalizedRoute>>(routeKey);
+}

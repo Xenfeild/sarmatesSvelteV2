@@ -1,20 +1,9 @@
 <script lang="ts">
-    import { onMount } from "svelte";
-    import { translations, loadTranslations } from '../../stores/translationStore';
-    import Footer from "../../components/Footer.svelte";
-    import Header from "../../components/header.svelte";
+    import { getTranslations } from '../../../stores/translationStore';
+    import Footer from "../../../components/Footer.svelte";
+    import Header from "../../../components/header.svelte";
 
-    onMount(() => {
-        const savedLang = document.cookie.split('; ').find(r => r.startsWith('lang='))?.split('=')[1];
-        if (savedLang) {
-            loadTranslations(savedLang);
-        } else {
-            const browserLang = (navigator.language || 'en').split('-')[0];
-            const supportedLangs = ['fr', 'es', 'en'];
-            const lang = supportedLangs.includes(browserLang) ? browserLang : 'en';
-            loadTranslations(lang);
-        }
-    }); 
+    const translations = getTranslations();
 </script>
 <main>
     <Header />
@@ -92,11 +81,11 @@
     <Footer />
 </main>
 <style lang="scss">
-    @import "../../style/style.scss";
+    @import "../../../style/style.scss";
 
 
     section{
-        background-image: url("../../lib/img/back_sarmates.webp");
+        background-image: url("../../../lib/img/back_sarmates.webp");
         background-attachment: fixed;
         background-position: center;
         padding: 1rem;

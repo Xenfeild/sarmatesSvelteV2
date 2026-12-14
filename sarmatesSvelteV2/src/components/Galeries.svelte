@@ -1,14 +1,9 @@
 <script>
-    import { onMount } from "svelte";
-    import { translations, loadTranslations } from '../stores/translationStore';
+    import { getTranslations } from '../stores/translationStore';
     import { nonEssentialCookiesAccepted } from '../stores/cookies.js';
     import Carousel from "./Carousel.svelte";
 
-    onMount(() => {
-        const userLang = navigator.language || navigator.language;
-        const lang = userLang.split('-')[0]; // 'fr', 'en', 'es'
-        loadTranslations(lang);
-    });
+    const translations = getTranslations();
 </script>
 
 <section id="galleries">

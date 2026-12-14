@@ -1,17 +1,14 @@
 <script lang="ts">
     import { onMount } from "svelte";
-    import { translations, loadTranslations } from "../stores/translationStore";
+    import { getTranslations } from "../stores/translationStore";
     import { getUploadUrl } from '$lib/config';
     import { api } from '$lib/services/api';
     import type { LiveItem } from '$lib/types';
 
+    const translations = getTranslations();
     let liveItems: LiveItem[] = [];
 
     onMount(async () => {
-        const userLang = navigator.language || navigator.language;
-        const lang = userLang.split('-')[0]; // 'fr', 'en', 'es'
-        loadTranslations(lang);
-
         try {
             liveItems = await api.getLive();
         } catch (error) {

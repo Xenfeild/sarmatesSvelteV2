@@ -1,11 +1,12 @@
 <script lang="ts">
     import { onMount } from "svelte";
-    import { translations, loadTranslations } from '../stores/translationStore';
+    import { getTranslations } from '../stores/translationStore';
     import { api } from '$lib/services/api';
     import { getUploadUrl } from '$lib/config';
     import type { PressItem } from '$lib/types';
     import Card from "./CardsPress.svelte";
 
+    const translations = getTranslations();
     let press: PressItem[] = [];
 
     async function fetchPress(): Promise<void> {
@@ -18,9 +19,6 @@
 
 
     onMount(() => {
-        const userLang = navigator.language || navigator.language;
-        const lang = userLang.split('-')[0]; // 'fr', 'en', 'es'
-        loadTranslations(lang);
         fetchPress();
     });
 </script>

@@ -1,10 +1,10 @@
 <script lang="ts">
-    import { onMount } from "svelte";
-    import { translations, loadTranslations } from '../stores/translationStore';
+    import { getTranslations } from '../stores/translationStore';
     import BiographyCard from "./BiographyCard.svelte";
     import BiographyModal from "./BiographyModal.svelte";
     import type { BiographyItem } from '$lib/types';
 
+    const translations = getTranslations();
     let selectedBiography: BiographyItem | null = null;
 
     function selectBiography(item: BiographyItem) {
@@ -14,12 +14,6 @@
     function closeModal() {
         selectedBiography = null;
     }
-
-    onMount(() => {
-        const userLang = navigator.language || navigator.language;
-        const lang = userLang.split('-')[0]; // 'fr', 'en', 'es'
-        loadTranslations(lang);
-    });
 
     // Contenu biographie complète pour la modale
     $: fullBiographyContent = {

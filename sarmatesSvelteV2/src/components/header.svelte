@@ -4,8 +4,8 @@
     import englishFlag from "/src/lib/img/icons8-anglais-48.webp";
     import spanishFlag from "/src/lib/img/icons8-espagne2-circulaire-48.webp";
     // import { createEventDispatcher } from "svelte";
-    import { translations, loadTranslations } from "../stores/translationStore";
-    import { onMount } from 'svelte';
+    import type { Language } from '$lib/i18n';
+    import { getLocalizedRoute, getTranslations, type LocalizedRoute } from "../stores/translationStore";
 
   
     // navbar fonctions
@@ -15,43 +15,17 @@
       isNavVisible = !isNavVisible;
     }
   
-    // language selector
-    let selectedFlag = englishFlag;
-  
-    function getLangCookie(): string | undefined {
-      return document.cookie.split('; ').find(r => r.startsWith('lang='))?.split('=')[1];
-    }
+    const translations = getTranslations();
+    const route = getLocalizedRoute();
+    const flags: Record<Language, string> = { fr: frenchFlag, en: englishFlag, es: spanishFlag };
+    $: selectedFlag = flags[$route.lang];
 
-    function setLangCookie(lang: string) {
+    function setLangCookie(lang: Language) {
       document.cookie = `lang=${lang}; path=/; max-age=31536000; SameSite=Lax`;
     }
 
-    onMount(() => {
-      const savedLang = getLangCookie();
-      if (savedLang) {
-        handleLanguageChange(savedLang);
-      } else {
-        const browserLang = (navigator.language || 'en').split('-')[0];
-        const supportedLangs = ['fr', 'es', 'en'];
-        const detectedLang = supportedLangs.includes(browserLang) ? browserLang : 'en';
-        handleLanguageChange(detectedLang);
-      }
-    });
-  
-    function handleLanguageChange(lang: string) {
-      setLangCookie(lang);
-      loadTranslations(lang);
-      switch (lang) {
-        case 'fr':
-          selectedFlag = frenchFlag;
-          break;
-        case 'en':
-          selectedFlag = englishFlag;
-          break;
-        case 'es':
-          selectedFlag = spanishFlag;
-          break;
-      }
+    function languageUrl(lang: Language, route: LocalizedRoute) {
+      return route.pathname.replace(/^\/(fr|en|es)(?=\/|$)/, `/${lang}`) + route.search;
     }
   
   </script>
@@ -61,7 +35,7 @@
   </style>
   
   <header>
-    <a href="/">
+    <a href="/{$route.lang}">
       <img src="{sarmatesLogo}" alt="logo">
     </a>
     <!-- button nav -->
@@ -82,25 +56,25 @@
     </button>
     <nav class="{isNavVisible ? 'navVisible' : ''}">
       <ul>
-        <li><a href="/#news">{$translations.news}</a></li>
-        <li><a href="/#live">{$translations.live}</a></li>
-        <li><a href="/#press">{$translations.press}</a></li>
-        <li><a href="/#biography">{$translations.biography}</a></li>
-        <li><a href="/#discography">{$translations.discography}</a></li>
-        <li><a href="/#galleries">{$translations.galleries}</a></li>
+        <li><a href="/{$route.lang}#news">{$translations.news}</a></li>
+        <li><a href="/{$route.lang}#live">{$translations.live}</a></li>
+        <li><a href="/{$route.lang}#press">{$translations.press}</a></li>
+        <li><a href="/{$route.lang}#biography">{$translations.biography}</a></li>
+        <li><a href="/{$route.lang}#discography">{$translations.discography}</a></li>
+        <li><a href="/{$route.lang}#galleries">{$translations.galleries}</a></li>
         <li class="legal-mention">{$translations.legalMentions}</li>
         <div class="language-selector">
           <img src={selectedFlag} alt="Selected Language" class="selected">
           <div class="dropdown-content">
-            <button class="flag-btn" on:click={() => handleLanguageChange('fr')}>
+            <a class="flag-btn" href={languageUrl('fr', $route)} hreflang="fr" on:click={() => setLangCookie('fr')}>
               <img src={frenchFlag} alt="Français" class="flag">
-            </button>
-            <button class="flag-btn" on:click={() => handleLanguageChange('en')}>
+            </a>
+            <a class="flag-btn" href={languageUrl('en', $route)} hreflang="en" on:click={() => setLangCookie('en')}>
               <img src={englishFlag} alt="English" class="flag">
-            </button>
-            <button class="flag-btn" on:click={() => handleLanguageChange('es')}>
+            </a>
+            <a class="flag-btn" href={languageUrl('es', $route)} hreflang="es" on:click={() => setLangCookie('es')}>
               <img src={spanishFlag} alt="Español" class="flag">
-            </button>
+            </a>
           </div>
         </div>
       </ul>
